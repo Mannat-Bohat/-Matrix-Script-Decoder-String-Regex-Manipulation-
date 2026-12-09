@@ -1,0 +1,32 @@
+// Matrix Script Decoder (String & Regex Manipulation)
+#include <iostream>
+#include <vector>
+#include <string>
+#include <regex>
+
+std::string decodeMatrix(const std::vector<std::string>& matrix, int rows, int cols) {
+    std::string script = "";
+    for (int j = 0; j < cols; ++j) {
+        for (int i = 0; i < rows; ++i) {
+            if (j < matrix[i].length()) {
+                script += matrix[i][j];
+            }
+        }
+    }
+    std::regex pattern("([a-zA-Z0-9])[^a-zA-Z0-9]+([a-zA-Z0-9])");
+    return std::regex_replace(script, pattern, "$1 $2");
+}
+
+int main() {
+    std::vector<std::string> matrix = {
+        "Tsi",
+        "h%x",
+        "i #",
+        "sM ",
+        "$a ",
+        "#t%",
+        "ir!"
+    };
+    std::cout << "Decoded String: " << decodeMatrix(matrix, 7, 3) << std::endl;
+    return 0;
+}
